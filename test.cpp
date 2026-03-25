@@ -5,6 +5,7 @@
 #include <memory>
 #include <cmath>
 //test cambios para commit
+//verificar segundo cammbio
 class Node {
 public:
     double x, y, w, h;
