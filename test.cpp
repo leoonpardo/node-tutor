@@ -4,8 +4,8 @@
 #include <string>
 #include <memory>
 #include <cmath>
+#include <iostream>
 //test cambios para commit
-//verificar segundo cammbio
 class Node {
 public:
     double x, y, w, h;
@@ -114,7 +114,8 @@ public:
     NodeCanvas() {
         set_can_focus(true);
         add_events(Gdk::BUTTON_PRESS_MASK | Gdk::BUTTON_RELEASE_MASK | Gdk::POINTER_MOTION_MASK);
-        
+        add_events(Gdk::KEY_PRESS_MASK);
+        signal_key_press_event().connect(sigc::mem_fun(*this, &NodeCanvas::on_key_press));
         mis_nodos.push_back(std::make_unique<node_numero>(100, 100, "mi_numero"));
         mis_nodos.push_back(std::make_unique<node_suma>(400, 100, "mi_suma"));
     }
@@ -143,6 +144,17 @@ protected:
             nodo->draw(cr);
         }
         return true;
+    }
+    bool on_key_press(GdkEventKey* key_event){
+      if (key_event->keyval == GDK_KEY_F2){
+        for (auto& nodo : mis_nodos) {
+            if (nodo->title == "mi_numero"){
+              std::cout<<"posX : "<<nodo->x<<std::endl;
+            }
+        }
+	    return true;
+      }
+      return false;
     }
 };
         
