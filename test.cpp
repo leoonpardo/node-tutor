@@ -5,7 +5,6 @@
 #include <memory>
 #include <cmath>
 #include <iostream>
-//test cambios para commit
 class Node {
 public:
     double x, y, w, h;
@@ -40,7 +39,7 @@ protected:
         cr->stroke();
 
         cr->set_source_rgb(1, 1, 1);
-        cr->move_to(px - 45, py + 5);
+        cr->move_to(px - 55, py + 5);
         cr->show_text(name);
     }
 
@@ -79,7 +78,9 @@ public:
 
         drawOutput(cr, x + w, y + 45, "suma");
         drawInput(cr, x, y + 85, "valorA");
+        widget_text(cr,"0", x + 12, y + 110);
         drawInput(cr, x, y + 125, "valorB");
+        widget_text(cr,"0", x + 12, y + 150);
         cr->restore();
     }
 };
@@ -87,7 +88,7 @@ public:
 class node_numero : public Node {
 public: 
     node_numero(double x, double y, std::string title)
-        : Node(x, y, 120, 100, title) {}
+        : Node(x, y, 120, 130, title) {}
 
     void draw(const Cairo::RefPtr<Cairo::Context>& cr) override {
         cr->save();
@@ -99,11 +100,14 @@ public:
         cr->rectangle(x, y, w, 25); cr->fill();
 
         cr->set_source_rgb(1, 1, 1);
+        cr->select_font_face("Sans", Cairo::FONT_SLANT_NORMAL, Cairo::FONT_WEIGHT_BOLD);
+        cr->set_font_size(14);    
         cr->move_to(x + 10, y + 18);
         cr->show_text(title);
 
         drawOutput(cr, x + w, y + 45, "salida");
-        widget_text(cr, "valor", x + 12, y + 65);
+        widget_text(cr, "valor", x + 12, y + 90);
+        widget_text(cr,"0", x + 12, y + 112);
         cr->restore();
     }
 };
@@ -134,7 +138,7 @@ protected:
     }
 
     bool on_draw(const Cairo::RefPtr<Cairo::Context>& cr) override {
-        cr->set_source_rgb(0.05, 0.05, 0.05);
+        cr->set_source_rgb(0.1, 0.1, 0.1);
         cr->paint();
 
         // Dibujar conexión (ejemplo manual entre los dos nodos creados)
